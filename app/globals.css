@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Neumorphic Green Palette */
+  --background: 120 20% 95%;
+  --foreground: 120 30% 20%;
+  --card: 120 20% 95%;
+  --card-foreground: 120 30% 20%;
+  --popover: 120 20% 95%;
+  --popover-foreground: 120 30% 20%;
+  --primary: 120 40% 35%;
+  --primary-foreground: 120 20% 95%;
+  --secondary: 120 25% 85%;
+  --secondary-foreground: 120 30% 20%;
+  --muted: 120 20% 90%;
+  --muted-foreground: 120 25% 40%;
+  --accent: 120 30% 80%;
+  --accent-foreground: 120 30% 20%;
+  --destructive: 0 70% 60%;
+  --destructive-foreground: 120 20% 95%;
+  --border: 120 20% 88%;
+  --input: 120 20% 88%;
+  --ring: 120 40% 35%;
+  --radius: 1rem;
+  
+  /* Neumorphic Shadows */
+  --shadow-light: 8px 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-dark: inset 8px 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-pressed: inset 4px 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-raised: 12px 12px 24px rgba(0, 0, 0, 0.15);
+  
+  /* Neumorphic Colors */
+  --neu-light: 120 20% 98%;
+  --neu-dark: 120 20% 92%;
+  --neu-accent: 120 40% 40%;
+  --neu-accent-light: 120 40% 60%;
+}
+
+.dark {
+  --background: 120 25% 15%;
+  --foreground: 120 20% 90%;
+  --card: 120 25% 15%;
+  --card-foreground: 120 20% 90%;
+  --popover: 120 25% 15%;
+  --popover-foreground: 120 20% 90%;
+  --primary: 120 40% 60%;
+  --primary-foreground: 120 25% 15%;
+  --secondary: 120 25% 25%;
+  --secondary-foreground: 120 20% 90%;
+  --muted: 120 25% 25%;
+  --muted-foreground: 120 20% 70%;
+  --accent: 120 30% 30%;
+  --accent-foreground: 120 20% 90%;
+  --destructive: 0 60% 50%;
+  --destructive-foreground: 120 20% 90%;
+  --border: 120 25% 25%;
+  --input: 120 25% 25%;
+  --ring: 120 40% 60%;
+  
+  /* Dark mode neumorphic shadows */
+  --shadow-light: 8px 8px 16px rgba(0, 0, 0, 0.3);
+  --shadow-dark: inset 8px 8px 16px rgba(0, 0, 0, 0.3);
+  --shadow-pressed: inset 4px 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-raised: 12px 12px 24px rgba(0, 0, 0, 0.4);
+  
+  /* Dark mode neumorphic colors */
+  --neu-light: 120 25% 20%;
+  --neu-dark: 120 25% 10%;
+  --neu-accent: 120 40% 50%;
+  --neu-accent-light: 120 40% 70%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(var(--neu-light)) 0%, hsl(var(--neu-dark)) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Neumorphic Components */
+  .neu-card {
+    @apply bg-card text-card-foreground rounded-2xl;
+    box-shadow: var(--shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-card-inset {
+    @apply bg-card text-card-foreground rounded-2xl;
+    box-shadow: var(--shadow-dark);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-button {
+    @apply bg-primary text-primary-foreground rounded-xl px-6 py-3 font-medium transition-all duration-200;
+    box-shadow: var(--shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-button:hover {
+    box-shadow: var(--shadow-raised);
+    transform: translateY(-2px);
+  }
+  
+  .neu-button:active {
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(0);
+  }
+  
+  .neu-button-secondary {
+    @apply bg-secondary text-secondary-foreground rounded-xl px-6 py-3 font-medium transition-all duration-200;
+    box-shadow: var(--shadow-light);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-button-secondary:hover {
+    box-shadow: var(--shadow-raised);
+    transform: translateY(-2px);
+  }
+  
+  .neu-button-secondary:active {
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(0);
+  }
+  
+  .neu-input {
+    @apply bg-background text-foreground rounded-xl px-4 py-3 border-0;
+    box-shadow: var(--shadow-dark);
+    outline: none;
+  }
+  
+  .neu-input:focus {
+    box-shadow: var(--shadow-pressed), 0 0 0 2px hsl(var(--ring));
+  }
+  
+  .neu-card-elevated {
+    @apply bg-card text-card-foreground rounded-2xl;
+    box-shadow: var(--shadow-raised);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-divider {
+    @apply w-full h-px;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--border)) 50%, transparent 100%);
+  }
+  
+  .neu-glow {
+    box-shadow: 0 0 20px hsl(var(--neu-accent) / 0.3);
+  }
+  
+  .neu-glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  /* Neumorphic Utilities */
+  .neu-shadow {
+    box-shadow: var(--shadow-light);
+  }
+  
+  .neu-shadow-inset {
+    box-shadow: var(--shadow-dark);
+  }
+  
+  .neu-shadow-pressed {
+    box-shadow: var(--shadow-pressed);
+  }
+  
+  .neu-shadow-raised {
+    box-shadow: var(--shadow-raised);
+  }
+  
+  .neu-bg {
+    background: linear-gradient(135deg, hsl(var(--neu-light)) 0%, hsl(var(--neu-dark)) 100%);
+  }
+  
+  .neu-bg-accent {
+    background: linear-gradient(135deg, hsl(var(--neu-accent-light)) 0%, hsl(var(--neu-accent)) 100%);
+  }
+  
+  .neu-border {
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .neu-border-accent {
+    border: 1px solid hsl(var(--neu-accent));
+  }
+}
